@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EDU - De professor para professor"</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #1e5799, #207cca);
+      color: #333;
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: white;
+      width: 95%;
+      max-width: 800px;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      text-align: center;
+      margin: 0 auto;
+      margin-top: 40px;
+    }
+
+    /* EDU - Espaço reservado */
+    .EDU {
+      width: 100%;
+      max-width: 200px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      border: 4px solid #1e5799;
+      display: block;
+      opacity: 0.9;
+    }
+
+    .header {
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #1e5799;
+    }
+    .school-name {
+      font-size: 1.1em;
+      color: #1e5799;
+      font-weight: bold;
+    }
+
+    h1 {
+      color: #1e5799;
+      margin: 10px 0;
+      font-size: 1.8em;
+    }
+
+    .subtitle {
+      color: #555;
+      font-size: 1em;
+      margin-bottom: 30px;
+    }
+
+    input {
+      padding: 14px;
+      width: 100%;
+      max-width: 500px;
+      border: 2px solid #ddd;
+      border-radius: 12px;
+      font-size: 1em;
+      font-family: inherit;
+      margin-bottom: 10px;
+    }
+
+    button {
+      padding: 14px 24px;
+      background: #1e5799;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 1em;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #164a8a;
+      transform: translateY(-2px);
+    }
+
+    #result {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    .idea-card {
+      background: white;
+      border-radius: 12px;
+      padding: 16px;
+      width: 100%;
+      max-width: 350px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+      text-align: left;
+      position: relative;
+      border-left: 8px solid #1e5799;
+      animation: fadeIn 0.5s ease;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .idea-card.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .copy-btn {
+      background: #555;
+      color: white;
+      border: none;
+      padding: 6px 10px;
+      font-size: 0.85em;
+      border-radius: 6px;
+      cursor: pointer;
+      float: right;
+      margin-top: -6px;
+    }
+
+    .disciplina-tag {
+      font-size: 0.8em;
+      padding: 4px 8px;
+      border-radius: 20px;
+      color: white;
+      display: inline-block;
+      margin-top: 8px;
+    }
+
+    .footer {
+      margin-top: 50px;
+      font-size: 0.9em;
+      color: #777;
+    }
+
+    .registered {
+      font-size: 0.85em;
+      color: #999;
+    }
+
+    @media print {
+      .copy-btn, button, .input-group, .EDU { display: none !important; }
+      .idea-card { border: 1px solid #ccc !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Espaço para a imagem do EDU-->
+    <img src="EDU.jpg" alt="EDU"class="EDU" 
+         onerror="this.style.display='none'">
+
+    <!-- Cabeçalho -->
+    <div class="header">
+      <p class="school-name">CIEP 183 - JOÃO VITTA</p>
+      <p><h1>EDU-De professor para professor</h1>
+      <p class="subtitle">Ideias criativas<br>Para ajudar a oportunizar a aprendizagem.
+    </div>
+
+   
+      
+    <!-- Entrada -->
+    <div class="input-group">
+      <input type="text" id="tema" placeholder="Digite uma disciplina (ex: Inglês, Artes...)" />
+      <button onclick="gerarIdeia()">Mostrar ideias</button>
+    </div>
+
+    <!-- Resultado -->
+    <div id="result"></div>
+
+    <!-- Rodapé -->
+    <div class="footer">      
+      <p style="margin-top: 10px;">
+        🌱 Cada ideia é única. Cada projeto transforma.<br>
+        #FalaComEDU
+      </p>
+      <div class="registered">
+        &#x24CD; Mõnica Lima – Projeto registrado
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Banco de ideias: 20-24 por disciplina, únicas e criativas
+    const ideiasUnicas = {
+      "português": [
+        "Crie um 'jornal falado' no estilo rádio clandestino sobre um tema polêmico da escola.",
+        "Transforme erros de português em 'crimes' e os alunos viram detetives linguísticos.",
+        "Faça um 'Tinder Literário': combine personagens de obras diferentes e crie novas histórias.",
+        "Crie um podcast de 5 minutos onde o aluno 'defende' um erro gramatical com humor.",
+        "Monte um 'cafezinho literário' no pátio com leitura de crônicas curtas.",
+        "Transforme a sala em um 'estúdio de dublagem' para redublar cenas de filmes.",
+        "Crie uma 'gincana da ortografia' com desafios no corredor da escola.",
+        "Faça um 'museu das gírias' com origem, uso e significado por região.",
+        "Organize um 'duelo de rimas' com poesia improvisada sobre temas escolares.",
+        "Crie uma 'carta anônima positiva': escreva elogios para colegas sem assinar.",
+        "Transforme a redação em 'storytelling digital' com áudio e imagem.",
+        "Monte um 'jogo da memória literário' com personagens e frases famosas.",
+        "Crie um 'boletim de ocorrência literário': relatar um 'crime' com linguagem formal.",
+        "Faça um 'júri simulado' para julgar personagens de obras (ex: Capitu traiu?)",
+        "Crie um 'roteiro de TikTok educativo' sobre um tema de português.",
+        "Mapeie expressões do bairro e grave áudios em um 'mapa da fala'.",
+        "Transforme a gramática em 'superpoderes linguísticos' em um jogo temático.",
+        "Monte um 'arquivo secreto da escola' com histórias reais em formato de suspense.",
+        "Crie um 'zine escolar' com textos curtos, arte e colagens.",
+        "Desafie os alunos a falar 1 minuto sem repetir palavras.",
+        "Organize um 'festival de sotaques' com leitura de textos em diferentes regiões.",
+        "Crie um 'telegrama afetivo' com mensagens antigas para colegas.",
+        "Transforme um conto em 'quadrinho vivo' com cena encenada e painéis.",
+        "Faça um 'festival de trotes culturais' com peças curtas no recreio."
+      ],
+      "matemática": [
+        "Programe um 'dado gigante' com desafios matemáticos e jogue no pátio com a turma.",
+        "Transforme a sala em um 'escape room' com enigmas de álgebra e lógica.",
+        "Crie uma 'batalha de equações' com cartas personalizadas.",
+        "Use o WhatsApp para simular uma rede de 'informantes matemáticos'.",
+        "Crie um 'jogo de tabuleiro humano' com desafios de cálculo no pátio.",
+        "Transforme o bairro em um 'mapa de desafios matemáticos'.",
+        "Organize uma 'feira de lógica' com quebra-cabeças e desafios.",
+        "Crie um 'detetive de padrões' que investiga sequências na escola.",
+        "Simule um 'leilão matemático' com lances em frações.",
+        "Transforme gráficos em 'arte de rua' no muro da escola.",
+        "Crie um 'dia do número favorito' com apresentações criativas.",
+        "Use o corpo para medir o pátio e comparar com cálculo exato.",
+        "Organize um 'campeonato de cálculo mental' com batalhas rápidas.",
+        "Crie um 'museu dos erros matemáticos' para discutir equívocos famosos.",
+        "Transforme porcentagem em 'desconto real' em uma feira escolar.",
+        "Crie um 'podcast de curiosidades matemáticas'.",
+        "Use música para ensinar frações com ritmo e compasso.",
+        "Organize um 'desafio do menor caminho' com mapas da cidade.",
+        "Crie um 'mundo de geometria' com formas no chão da escola.",
+        "Transforme a turma em 'arquitetos de papel' com maquetes e cálculos.",
+        "Faça um 'jogo da verdade matemática' com mitos e verdades.",
+        "Crie um 'banco de problemas reais' da comunidade.",
+        "Use o tempo de recreio para calcular velocidade e distância.",
+        "Organize um 'festival de fractais' com arte e matemática."
+      ],
+      "história": [
+        "Monte um 'Museu do Erro': exponha versões erradas da história e peça correções.",
+        "Reescreva a história do Brasil como se fosse um roteiro de série da Netflix.",
+        "Crie um 'jogo da ditadura': simule decisões com consequências reais.",
+        "Faça um 'Tinder Histórico': perfis de figuras controversas para debater.",
+        "Transforme a escola em um 'arquivo histórico' com depoimentos de moradores.",
+        "Crie um 'jornal do passado' com notícias como se fossem de 1964.",
+        "Organize um 'julgamento histórico' de figuras polêmicas.",
+        "Crie um 'mapa da memória coletiva' da comunidade.",
+        "Transforme a turma em 'repórteres do tempo' que entrevistam idosos.",
+        "Crie um 'museu do cotidiano' com objetos antigos da escola.",
+        "Faça um 'documentário de 5 minutos' sobre um evento local.",
+        "Organize uma 'linha do tempo humana' no pátio.",
+        "Crie um 'jogo da resistência' sobre movimentos sociais.",
+        "Transforme a escravidão em um 'mapa de sobrevivência' com rotas de fuga.",
+        "Crie um 'festival de independência' com bandeiras e hinos inventados.",
+        "Simule um 'congresso constituinte' com alunos como deputados.",
+        "Crie um 'podcast de vozes esquecidas' da história.",
+        "Transforme a Primeira Guerra em um 'jogo de alianças'.",
+        "Organize um 'baile à fantasia histórica' com personagens reais.",
+        "Crie um 'telegrama da revolução' com mensagens cifradas.",
+        "Faça um 'mural da ditadura' com frases, fotos e silêncio.",
+        "Transforme a história em HQs expostas no corredor.",
+        "Crie um 'arquivo secreto da escola' com histórias inventadas e reais.",
+        "Organize um 'café com história' com debates descontraídos."
+      ],
+      "geografia": [
+        "Transforme o bairro em um 'jogo de tabuleiro' com desafios geográficos.",
+        "Crie um 'GPS da Memória': marque no mapa lugares de afeto e trauma da comunidade.",
+        "Simule um 'desastre natural' e planeje a evacuação da escola.",
+        "Crie um 'mundo paralelo' com novas fronteiras e países imaginários.",
+        "Organize um 'festival de climas' com roupas, comidas e sons.",
+        "Crie um 'mapa do lixo' com pontos de descarte irregular.",
+        "Transforme a escola em um 'país independente' com moeda e hino.",
+        "Faça um 'jogo da migração' com cartas de destino e desafios.",
+        "Crie um 'museu do transporte' com evolução de ônibus e metrô.",
+        "Organize um 'dia sem Google Maps' com orientação por pontos de referência.",
+        "Crie um 'podcast do território' com sons e depoimentos locais.",
+        "Transforme a cidade em um 'labirinto urbano' com desafios.",
+        "Faça um 'mapa da felicidade' com zonas de alegria e tristeza.",
+        "Organize um 'concurso de toponímia' para renomear ruas com sentido.",
+        "Crie um 'festival de favelas criativas' com arte e inovação.",
+        "Simule um 'prefeito por um dia' com decisões urbanas.",
+        "Transforme o consumo em 'mapa do lixo global'.",
+        "Crie um 'jogo da sustentabilidade' com desafios ecológicos.",
+        "Organize um 'passeio sensorial' com olfato, tato e escuta do bairro.",
+        "Crie um 'arquivo do asfalto' com fotos de mudanças urbanas.",
+        "Faça um 'mapa dos sonhos' com onde os alunos querem viver.",
+        "Transforme o Rio em um 'mundo de quadrinhos geográficos'.",
+        "Crie um 'jogo da chuva' com prevenção de enchentes.",
+        "Organize um 'festival de culturas locais' com dança e comida."
+      ],
+      "filosofia": [
+        "Crie um 'Tinder Filosófico': perfis de Platão, Nietzsche, etc.",
+        "Transforme dilemas morais em 'batalhas de argumentos' estilo rap battle.",
+        "Crie um 'podcast existencial': alunos respondem 'O que é viver?'",
+        "Monte um 'jogo da verdade filosófica' com perguntas que não têm resposta.",
+        "Organize um 'café com filosofia' no pátio com debates livres.",
+        "Transforme a sala em um 'tribunal do sentido da vida'.",
+        "Crie um 'museu das perguntas' com grandes dúvidas da humanidade.",
+        "Faça um 'jogo da liberdade' com escolhas e consequências.",
+        "Organize um 'festival de utopias' com mundos ideais inventados.",
+        "Crie um 'diário do absurdo' com situações sem sentido.",
+        "Transforme o corpo em 'obra de arte filosófica'.",
+        "Monte um 'jogo da identidade' com 'quem sou eu?'",
+        "Crie um 'oráculo de frases sábias' com conselhos aleatórios.",
+        "Organize um 'dia sem julgamento' com reflexão sobre preconceito.",
+        "Transforme a moral em 'superpoderes éticos'.",
+        "Crie um 'mapa da consciência' com camadas do pensamento.",
+        "Faça um 'debate em câmera lenta' com argumentos profundos.",
+        "Organize um 'festival de paradoxos'.",
+        "Crie um 'jogo da verdade e mentira' com dilemas complexos.",
+        "Transforme a escola em uma 'academia de filosofia'.",
+        "Crie um 'livro coletivo: O que é justiça?'",
+        "Organize um 'silêncio filosófico' com reflexão guiada.",
+        "Crie um 'mural das grandes perguntas'.",
+        "Faça um 'jogo da existência' com desafios de sentido."
+      ],
+      "sociologia": [
+        "Simule um 'leilão de privilégios' para discutir desigualdade.",
+        "Crie um 'mundo sem classes sociais' e debata os desafios.",
+        "Transforme a escola em uma 'república sociológica' por um dia.",
+        "Faça um 'mapa da inveja': onde as pessoas querem viver e por quê.",
+        "Organize um 'festival de culturas populares' com funk, grafite, etc.",
+        "Crie um 'jogo da discriminação' com cartas de preconceito.",
+        "Transforme a turma em 'sociólogos de rua' com entrevistas.",
+        "Crie um 'mural da resistência' com lutas sociais.",
+        "Organize um 'dia sem redes sociais' com reflexão sobre conexão.",
+        "Crie um 'banco de saberes populares' com moradores.",
+        "Transforme a escola em uma 'cidade justa' com projetos reais.",
+        "Faça um 'documentário da desigualdade' com dados locais.",
+        "Organize um 'fórum de gênero' com debates reais.",
+        "Crie um 'mapa da exclusão' com zonas de vulnerabilidade.",
+        "Transforme o racismo em 'jogo de cartas educativo'.",
+        "Crie um 'projeto de pertencimento' com histórias de origem.",
+        "Organize um 'festival de favelas criativas'.",
+        "Crie um 'museu do preconceito' com depoimentos anônimos.",
+        "Transforme a escola em uma 'assembleia popular'.",
+        "Crie um 'jogo da empatia' com vidas diferentes.",
+        "Organize um 'café com comunidade' para ouvir vozes locais.",
+        "Crie um 'zine sociológico' com análise do cotidiano.",
+        "Faça um 'mapa dos direitos' com acesso real na região.",
+        "Organize um 'festival de pertencimento'."
+      ],
+      "artes": [
+        "Organize um 'Festival de Erros': exponha borrões, rasuras e acidentes como arte.",
+        "Crie um 'museu do lixo' com esculturas de descartáveis.",
+        "Transforme a escola em uma 'galeria de arte viva' com alunos como estátuas.",
+        "Crie um 'show de calouros sociocultural' com talentos da comunidade.",
+        "Organize um 'festival de grafite' com mural colaborativo.",
+        "Transforme a música em 'pintura sonora' com cores e ritmo.",
+        "Crie um 'circuito de arte imersiva' na escola.",
+        "Organize um 'teatro de rua' com cenas do cotidiano.",
+        "Crie um 'festival de arte sustentável'.",
+        "Transforme a poesia em 'arte no chão' com giz.",
+        "Organize um 'festival de dança do cotidiano'.",
+        "Crie um 'museu da memória afetiva' com objetos pessoais.",
+        "Transforme a escola em um 'cenário de filme'.",
+        "Crie um 'zine de arte urbana'.",
+        "Organize um 'festival de arte e ciência'.",
+        "Crie um 'jogo de artista anônimo'.",
+        "Transforme a escola em um 'labirinto artístico'.",
+        "Organize um 'festival de arte e tecnologia'.",
+        "Crie um 'mural do futuro'.",
+        "Transforme a escola em um 'museu itinerante'.",
+        "Crie um 'festival de arte e resistência'.",
+        "Organize um 'circuito de arte comunitária'.",
+        "Crie um 'festival de arte e emoção'.",
+        "Transforme a escola em um 'parque de arte'."
+      ],
+      "educação física": [
+        "Crie um 'jogo de tabuleiro humano' no pátio com desafios físicos.",
+        "Transforme o recreio em um 'reality show educativo'.",
+        "Crie um 'olimpíada de habilidades cotidianas' (carregar saco, subir escada, etc).",
+        "Faça um 'flash mob filosófico' com movimentos que representam ideias.",
+        "Organize um 'circuito de rua' com desafios em praças.",
+        "Crie um 'jogo da cooperação' sem competição.",
+        "Transforme o pátio em um 'parque de aventuras improvisado'.",
+        "Organize um 'festival de brincadeiras tradicionais'.",
+        "Crie um 'desafio de resistência emocional e física'.",
+        "Transforme a dança em 'expressão de sentimentos'.",
+        "Organize um 'jogo da empatia' com desafios sensoriais.",
+        "Crie um 'circuito da natureza' com elementos naturais.",
+        "Transforme o corpo em 'instrumento musical'.",
+        "Organize um 'festival de yoga e respiração'.",
+        "Crie um 'jogo da sustentabilidade' com corrida e lixo.",
+        "Transforme o esporte em 'arte performática'.",
+        "Organize um 'desafio da consciência corporal'.",
+        "Crie um 'festival de parkour escolar'.",
+        "Transforme o pátio em 'cidade olímpica'.",
+        "Organize um 'jogo da inclusão' com adaptações.",
+        "Crie um 'circuito da memória' com brincadeiras antigas.",
+        "Transforme o esporte em 'narrativa coletiva'.",
+        "Organize um 'festival de movimento livre'.",
+        "Crie um 'jogo da natureza humana'."
+      ],
+      "inglês": [
+        "Crie um 'Tinder Educativo' com perfis fictícios em inglês.",
+        "Transforme a sala em um 'aeroporto internacional' com check-in em inglês.",
+        "Crie um 'jogo de tabuleiro da imigração' com desafios linguísticos.",
+        "Faça um 'reality show em inglês' gravado com celular.",
+        "Organize um 'festival de músicas em inglês'.",
+        "Crie um 'jogo da gramática' com cartas e batalhas.",
+        "Transforme a escola em um 'país anglófono'.",
+        "Organize um 'café em inglês' com conversas reais.",
+        "Crie um 'podcast de curiosidades em inglês'.",
+        "Transforme a gramática em 'superpoderes linguísticos'.",
+        "Organize um 'festival de filmes curtos em inglês'.",
+        "Crie um 'jogo da verdade em inglês'.",
+        "Transforme a redação em 'storytelling digital'.",
+        "Organize um 'desafio de pronúncia'.",
+        "Crie um 'mural de frases do dia'.",
+        "Transforme o vocabulário em 'jogo de cartas'.",
+        "Organize um 'festival de culturas anglófonas'.",
+        "Crie um 'jogo da sobrevivência em inglês'.",
+        "Transforme a escola em um 'cenário de série'.",
+        "Organize um 'festival de debates em inglês'.",
+        "Crie um 'zine bilíngue'.",
+        "Transforme o inglês em 'arte sonora'.",
+        "Organize um 'festival de talentos em inglês'.",
+        "Crie um 'jogo da comunicação sem palavras'."
+      ],
+      "espanhol": [
+        "Crie um 'telenovela da turma' com capítulos gravados em espanhol.",
+        "Monte um 'mercado hispânico' na escola com produtos e negociação em espanhol.",
+        "Transforme a sala em um 'metrô de Madri' com anúncios em espanhol.",
+        "Crie um 'festival de memes em espanhol'.",
+        "Organize um 'festival de culturas hispânicas'.",
+        "Crie um 'jogo da imigração' com histórias reais.",
+        "Transforme a escola em um 'país hispânico'.",
+        "Organize um 'café em espanhol' com conversas livres.",
+        "Crie um 'podcast de músicas latinas'.",
+        "Transforme o vocabulário em 'jogo de cartas'.",
+        "Organize um 'festival de danças latinas'.",
+        "Crie um 'mural de frases populares'.",
+        "Transforme a gramática em 'desafio musical'.",
+        "Organize um 'festival de culinária hispânica'.",
+        "Crie um 'jogo da verdade em espanhol'.",
+        "Transforme a escola em um 'cenário de novela'.",
+        "Organize um 'festival de vozes da América'.",
+        "Crie um 'zine em espanhol'.",
+        "Transforme o espanhol em 'arte gráfica'.",
+        "Organize um 'festival de debates'.",
+        "Crie um 'jogo da sobrevivência linguística'.",
+        "Transforme o bairro em 'cidade hispânica'.",
+        "Organize um 'festival de poesia latina'.",
+        "Crie um 'jogo da comunicação intercultural'."
+      ],
+      "biologia": [
+        "Faça um 'DNA da Escola': mapeie origens familiares e crie árvore genética.",
+        "Transforme a turma em um 'ecossistema humano' com papéis de predador, decompositor, etc.",
+        "Crie um 'hospital de células' onde alunos diagnosticam doenças.",
+        "Monte um 'jogo da evolução' com desafios de adaptação.",
+        "Organize um 'festival da biodiversidade' com espécies locais.",
+        "Crie um 'museu do corpo humano' com modelos e sons.",
+        "Transforme a escola em um 'organismo vivo'.",
+        "Organize um 'jogo da cadeia alimentar'.",
+        "Crie um 'jardim sensorial' com plantas medicinais.",
+        "Transforme a fotossíntese em 'jogo de energia solar'.",
+        "Organize um 'festival de fungos e bactérias'.",
+        "Crie um 'mapa da saúde mental'.",
+        "Transforme o sistema nervoso em 'rede de mensageiros'.",
+        "Organize um 'festival de defesas naturais'.",
+        "Crie um 'jogo da mutação'.",
+        "Transforme a escola em um 'parque ecológico'.",
+        "Organize um 'festival de adaptações'.",
+        "Crie um 'museu da evolução humana'.",
+        "Transforme o corpo em 'obra de arte biológica'.",
+        "Organize um 'festival de vida microscópica'.",
+        "Crie um 'jogo da homeostase'.",
+        "Transforme a escola em um 'ecossistema em miniatura'.",
+        "Organize um 'festival de extinção e preservação'.",
+        "Crie um 'jogo da reprodução'."
+      ],
+      "química": [
+        "Crie um 'laboratório de perfumes' com substâncias naturais.",
+        "Transforme reações químicas em 'efeitos especiais' de cinema.",
+        "Monte um 'jogo da tabela periódica' com cartas e batalhas.",
+        "Crie um 'detetive de substâncias' com mistérios para resolver.",
+        "Organize um 'festival de fogos de artifício caseiros' (seguro).",
+        "Transforme o pH em 'jogo de cores'.",
+        "Crie um 'museu dos elementos' com objetos do cotidiano.",
+        "Organize um 'jogo da ligação química'.",
+        "Crie um 'laboratório de sabão' com óleo usado.",
+        "Transforme a química em 'arte com reações'.",
+        "Organize um 'festival de combustão'.",
+        "Crie um 'jogo da solubilidade'.",
+        "Transforme o laboratório em 'cenário de investigação'.",
+        "Organize um 'festival de mudanças de estado'.",
+        "Crie um 'jogo da conservação de massa'.",
+        "Transforme a escola em um 'laboratório vivo'.",
+        "Organize um 'festival de gases'.",
+        "Crie um 'museu da química do cotidiano'.",
+        "Transforme a química em 'música de tubos'.",
+        "Organize um 'jogo da neutralização'.",
+        "Crie um 'festival de polímeros'.",
+        "Transforme a química em 'teatro de reações'.",
+        "Organize um 'festival de catalisadores'.",
+        "Crie um 'jogo da energia química'."
+      ],
+      "física": [
+        "Crie um 'parque de diversões caseiro' com brinquedos que usam física.",
+        "Transforme o pátio em um 'laboratório de gravidade' com quedas e rampas.",
+        "Monte um 'campeonato de carrinhos de rolamento' com física aplicada.",
+        "Crie um 'jogo da inércia' com desafios de movimento.",
+        "Organize um 'festival de lançamento de projéteis'.",
+        "Transforme a escola em um 'mundo de forças'.",
+        "Crie um 'museu do movimento'.",
+        "Organize um 'jogo da energia' com transformações.",
+        "Crie um 'circuito de máquinas simples'.",
+        "Transforme o som em 'jogo de ondas'.",
+        "Organize um 'festival de eletricidade estática'.",
+        "Crie um 'jogo da luz e sombra'.",
+        "Transforme o calor em 'jogo de transferência'.",
+        "Organize um 'festival de magnetismo'.",
+        "Crie um 'jogo da pressão'.",
+        "Transforme a escola em um 'laboratório de fluidos'.",
+        "Organize um 'festival de equilíbrio'.",
+        "Crie um 'museu da física do cotidiano'.",
+        "Transforme a física em 'arte cinética'.",
+        "Organize um 'jogo da velocidade'.",
+        "Crie um 'festival de rotação'.",
+        "Transforme a escola em um 'planeta de física'.",
+        "Organize um 'festival de ondas'.",
+        "Crie um 'jogo da aceleração'."
+      ],
+      "tecnologia": [
+        "Crie um 'aplicativo de sobrevivência escolar' com dicas da turma.",
+        "Monte um 'museu digital da escola' com fotos, áudios e vídeos.",
+        "Transforme a turma em 'hackers éticos' para melhorar a escola.",
+        "Crie um 'chatbot do conhecimento' com perguntas e respostas.",
+        "Organize um 'festival de robótica com sucata'.",
+        "Crie um 'jogo da programação' com desafios visuais.",
+        "Transforme a escola em um 'mundo de realidade aumentada'.",
+        "Organize um 'festival de impressão 3D'.",
+        "Crie um 'museu da tecnologia popular'.",
+        "Transforme o celular em 'laboratório de ciência'.",
+        "Organize um 'festival de apps educativos'.",
+        "Crie um 'jogo da segurança digital'.",
+        "Transforme a escola em um 'hub de inovação'.",
+        "Organize um 'festival de vídeos curtos'.",
+        "Crie um 'museu do futuro'.",
+        "Transforme a turma em 'inventores digitais'.",
+        "Organize um 'festival de soluções locais'.",
+        "Crie um 'jogo da conectividade'.",
+        "Transforme a escola em um 'parque tecnológico'.",
+        "Organize um 'festival de criatividade digital'.",
+        "Crie um 'museu da internet'.",
+        "Transforme a tecnologia em 'arte interativa'.",
+        "Organize um 'festival de empreendedorismo digital'.",
+        "Crie um 'jogo da inovação social'."
+      ],
+      "ensino religioso": [
+        "Crie um 'festival de silêncio' com práticas de escuta ativa.",
+        "Monte um 'diálogo entre deuses' com representações simbólicas.",
+        "Transforme valores religiosos em 'superpoderes' para um jogo.",
+        "Crie um 'mapa da espiritualidade da comunidade'.",
+        "Organize um 'festival de sabedoria popular'.",
+        "Crie um 'museu das crenças'.",
+        "Transforme a escola em um 'espaço de acolhimento'.",
+        "Organize um 'festival de gestos de paz'.",
+        "Crie um 'jogo da empatia espiritual'.",
+        "Transforme o cuidado em 'rito diário'.",
+        "Organize um 'festival de gratidão'.",
+        "Crie um 'mural das tradições'.",
+        "Transforme o respeito em 'jogo de convivência'.",
+        "Organize um 'festival de celebrações'.",
+        "Crie um 'museu do sagrado cotidiano'.",
+        "Transforme a escola em um 'espaço de silêncio'.",
+        "Organize um 'festival de orações em voz alta'.",
+        "Crie um 'jogo da convivência'.",
+        "Transforme o perdão em 'rito simbólico'.",
+        "Organize um 'festival de solidariedade'.",
+        "Crie um 'jogo da fraternidade'."
+      ],
+      "projeto de vida": [
+        "Crie um 'oráculo do futuro' com cartas de conselhos pessoais.",
+        "Monte um 'leilão de sonhos' onde alunos trocam metas.",
+        "Transforme o currículo em um 'mapa do tesouro da vida'.",
+        "Crie um 'diário de sobrevivência emocional'.",
+        "Organize um 'festival de talentos ocultos'.",
+        "Crie um 'museu da identidade'.",
+        "Transforme a escola em um 'laboratório de futuro'.",
+        "Organize um 'festival de escolhas'.",
+        "Crie um 'jogo da resiliência'.",
+        "Transforme o medo em 'mapa de superação'.",
+        "Organize um 'festival de autoconhecimento'.",
+        "Crie um 'mural dos propósitos'.",
+        "Transforme a vida em 'narrativa coletiva'.",
+        "Organize um 'festival de metas reais'.",
+        "Crie um 'jogo da tomada de decisão'.",
+        "Transforme a escola em um 'hub de sonhos'.",
+        "Organize um 'festival de carreiras alternativas'.",
+        "Crie um 'museu da transformação'.",
+        "Transforme o tempo em 'mapa de conquistas'.",
+        "Organize um 'festival de superpoderes pessoais'.",
+        "Crie um 'jogo da jornada do herói'.",
+        "Transforme a escola em um 'mundo de possibilidades'.",
+        "Organize um 'festival de legados'.",
+        "Crie um 'jogo da vida real'."
+      ],
+      "eja": [
+        "Crie um 'manual de sobrevivência adulta' com dicas reais.",
+        "Monte um 'café com currículo' onde alunos simulam entrevistas.",
+        "Transforme a sala em um 'ministério da vida real'.",
+        "Crie um 'banco de histórias de superação'.",
+        "Organize um 'festival de saberes populares'.",
+        "Crie um 'museu da trajetória'.",
+        "Transforme a escola em um 'espaço de reinvenção'.",
+        "Organize um 'festival de trabalho e dignidade'.",
+        "Crie um 'jogo da sobrevivência social'.",
+        "Transforme o conhecimento em 'moeda de troca'.",
+        "Organize um 'festival de superação'.",
+        "Crie um 'mural dos sonhos tardios'.",
+        "Transforme a sala em um 'espaço de escuta'.",
+        "Organize um 'festival de segunda chance'.",
+        "Crie um 'jogo da reconstrução'.",
+        "Transforme a escola em um 'porto seguro'.",
+        "Organize um 'festival de identidade adulta'.",
+        "Crie um 'museu da resistência'.",
+        "Transforme o tempo em 'aliado'.",
+        "Organize um 'festival de novos começos'.",
+        "Crie um 'jogo da jornada real'.",
+        "Transforme a EJA em um 'movimento de transformação'.",
+        "Organize um 'festival de pertencimento'.",
+        "Crie um 'jogo da vida com propósito'."
+      ]
+    };
+
+    const sinonimos = {
+      "lingua": "português", "literatura": "português", "lingua portuguesa": "português",
+      "matematica": "matemática", "ciencias": "biologia", "natureza": "biologia",
+      "ingles": "inglês", "estrangeira": "inglês", "religiao": "ensino religioso",
+      "vida": "projeto de vida", "fisica": "educação física", "arte": "artes"
+    };
+
+    const ideiasUsadas = new Set();
+    const cores = {
+      "português": "#4A90E2", "matemática": "#50C878", "biologia": "#3498DB",
+      "química": "#3498DB", "física": "#3498DB", "história": "#9B59B6",
+      "geografia": "#9B59B6", "filosofia": "#9B59B6", "sociologia": "#9B59B6",
+      "artes": "#E67E22", "educação física": "#E67E22", "inglês": "#F39C12",
+      "espanhol": "#F39C12", "tecnologia": "#E74C3C", "ensino religioso": "#1ABC9C",
+      "projeto de vida": "#E74C3C", "eja": "#E74C3C"
+    };
+
+    function gerarIdeia() {
+  const temaInput = document.getElementById("tema").value.trim().toLowerCase();
+  const resultDiv = document.getElementById("result");
+
+  // Verifica se o campo está vazio
+  if (!temaInput) {
+    alert("Digite um tema para gerar ideias!");
+    return;
+  }
+
+  resultDiv.innerHTML = "";
+  resultDiv.style.display = "flex";
+
+  let chave = "português";
+  for (let key in sinonimos) {
+    if (temaInput.includes(key)) {
+      chave = sinonimos[key];
+      break;
+    }
+  }
+  for (let key in ideiasUnicas) {
+    if (temaInput.includes(key)) {
+      chave = key;
+      break;
+    }
+  }
+
+  const ideias = ideiasUnicas[chave];
+  const ideiasDisponiveis = ideias.filter(idea => !ideiasUsadas.has(idea));
+
+  let selecionadas;
+  if (ideiasDisponiveis.length >= 2) {
+    selecionadas = shuffleArray(ideiasDisponiveis).slice(0, 2);
+  } else {
+    selecionadas = shuffleArray([...ideias]).slice(0, 2);
+    ideiasUsadas.clear();
+  }
+
+  selecionadas.forEach(idea => {
+    ideiasUsadas.add(idea);
+    const card = document.createElement("div");
+    card.className = "idea-card";
+    setTimeout(() => card.classList.add("show"), 10);
+
+    const cor = cores[chave] || "#1e5799";
+
+    card.innerHTML = `
+      <strong>✨ Ideia:</strong> ${idea}
+      <br><br>
+      <button class="copy-btn" onclick="copiar('${escapeHtml(idea)}')">Copiar</button>
+      <span class="disciplina-tag" style="background:${cor}">${chave}</span>
+    `;
+    resultDiv.appendChild(card);
+  });
+
+  resultDiv.scrollIntoView({ behavior: "smooth" });
+}
+
+    function copiar(texto) {
+      navigator.clipboard.writeText(texto).then(() => {
+        alert("Ideia copiada! ✅");
+      }).catch(e => {
+        prompt("Copie manualmente:", texto);
+      });
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function shuffleArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    document.getElementById("tema").addEventListener("keypress", e => {
+      if (e.key === "Enter") gerarIdeia();
+    });
+  </script>
+</body>
+</html>
